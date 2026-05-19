@@ -1,453 +1,333 @@
 [worldserver]
-###################################################################################################
-#     ____    __                                         ____                           
-#    /\  _`\ /\ \__                  __                 /\  _`\                         
-#    \ \,\L\_\ \ ,_\  __  __     __ /\_\     __      ___\ \ \/\_\    ___   _ __    __   
-#     \/_\__ \\ \ \/ /\ \/\ \  /'_ `\/\ \  /'__`\  /' _ `\ \ \/_/_  / __`\/\`'__\/'__`\ 
-#       /\ \L\ \ \ \_\ \ \_\ \/\ \L\ \ \ \/\ \L\.\_/\ \/\ \ \ \L\ \/\ \L\ \ \ \//\  __/ 
-#       \ `\____\ \__\\/`____ \ \____ \ \_\ \__/.\_\ \_\ \_\ \____/\ \____/\ \_\\ \____\
-#        \/_____/\/__/ `/___/> \/___L\ \/_/\/__/\/_/\/_/\/_/\/___/  \/___/  \/_/ \/____/
-#                         /\___/ /\____/                                                
-#                         \/__/  \_/__/          http://stygianthebest.github.io                                         
-###################################################################################################
-#  SOLOCRAFT
-###################################################################################################
 
-# Enable the module? (1: true | 0: false)
-Solocraft.Enable = 1
+###############################################################################
+# SoloCraft
+# Scales a solo player's stats so they can complete group content alone.
+###############################################################################
 
-# Announce the module when the player logs in?
+# Master switch.
+# Default: 0 (disabled)
+Solocraft.Enable = 0
+
+# Announce the module on player login.
+# Default: 1
 Solocraft.Announce = 1
 
-
-###################################################################################################
-#  Balancing - Groups (Overloading), Global Spellpower and Stats modifier, Global Class Balancing, 
-#  and XP Gain Balancing
-###################################################################################################
-
-# Enable Debuff of new party members who enter the dungeon to avoid overloading the dungeon? 
-# Overloading is when a group member already in the dungeon has the full offset/buff of the 
-# dungeon applied then they invite new group members who enter the dungeon and also receive an
-# offset which creates a huge imbalance. 
-# The debuff will make the new members weak until all members leave the instance/dungeon
-# instance/dungeon and re-enter which will then split the offset among all the group members.
-
-# Default: 	1 (on)
-#			0 (off)
+# Debuff group members who enter after the full offset is already claimed.
+# Default: 1
 SoloCraft.Debuff.Enable = 1
 
-
-# Spellpower Bonus Multiplier
-# Spellcasters spellpower bonus multiplier to offset no spellpower received from stats
-# Formula: (player->spellpower * multiplier) * ((classBalance / 100) * difficulty)
-# Example Mage with default modifier, 60 spel power bonus and a dungeon difficulty of 5 will receive a base 
-# Spellpower increase of 300.
-
-# Default:	1.0
-#			0.0 (Disable)
+# Spellpower bonus multiplier for casters.
+# Formula: (player_spellpower * multiplier) * ((classWeight/100) * difficulty)
+# Default: 1.0  |  0.0 = disabled
 SoloCraft.Spellpower.Mult = 1.0
 
-
-# Stats Percentage Bonus Multiplier
-# Forumla: player->Stats * (((classBalance / 100) * difficulty) * multiplier)
-
-# Default: 	100.0
-#			0.0	(Disable)
+# Stats percentage bonus multiplier.
+# Formula: stats * (((classWeight/100) * difficulty) * multiplier)
+# Default: 100.0  |  0.0 = disabled
 SoloCraft.Stats.Mult = 100.0
 
-
-# Class Balancing Modifier
-# This settings will only allow the percentage specified of the difficulty for the specified class
-# Example Level 24 Mage with default modifier (2.5), a dungeon difficulty of 5, and a 80 percent class
-# balance modifier will receive a base Spellpower increase of 240.
-# Note: 0 will completely disable the class from receiving difficulty modifiers from any dungeon
-
-#Default: 100 (Full Dungeon Difficulty Modifer will be Applied)
-#    	  0 (Disable) - 100
-
+# Per-class balance weight (0–100). 0 disables scaling for that class entirely.
+SoloCraft.WARRIOR      = 100
+SoloCraft.PALADIN      = 100
+SoloCraft.HUNTER       = 100
+SoloCraft.ROGUE        = 100
+SoloCraft.PRIEST       = 100
 SoloCraft.DEATH_KNIGHT = 100
-SoloCraft.DRUID = 100
-SoloCraft.HUNTER = 100
-SoloCraft.MAGE = 100
-SoloCraft.PALADIN = 100
-SoloCraft.PRIEST = 100
-SoloCraft.ROGUE = 100
-SoloCraft.SHAMAN = 100
-SoloCraft.WARLOCK = 100
-SoloCraft.WARRIOR = 100
+SoloCraft.SHAMAN       = 100
+SoloCraft.MAGE         = 100
+SoloCraft.WARLOCK      = 100
+SoloCraft.MONK         = 100
+SoloCraft.DRUID        = 100
+SoloCraft.DEMON_HUNTER = 100
 
-
-# XP Gain 
-# This settings will Enable/Disable XP gained while in the current dungeon
-
-#Default: 1 (Enabled)
-#    	  0 (Disable)
-
+# XP earned while in a scaled instance.
+# Default: 1 (enabled)
 Solocraft.XP.Enabled = 1
 
-
-# XP Balancing (XP Gain must be Enabled)
-# This settings will decrease the XP gained based on the Difficulty setting of the dungeon
-# and how many players are in the group.
-
-#Default: 1 (Enabled)
-#    	  0 (Disable)
-
+# Reduce XP proportionally to the difficulty offset (XP.Enabled must be 1).
+# Default: 1 (enabled)
 Solocraft.XPBal.Enabled = 1
 
-
-################################################################################################
-#Catch all Bucket - Difficulty Offset Defaults
-################################################################################################
-
-# Difficulty Multipliers
-# Defaults: 5, 10, 25, 40
-Solocraft.Dungeon = 5.0 
-Solocraft.Heroic = 10.0
-Solocraft.Raid25 = 25.0
-Solocraft.Raid40 = 40.0
-
-
-################################################################################################
-#Classic Instances - Difficulty
-################################################################################################
-
-Solocraft.ShadowfangKeep = 5.0
-Solocraft.Stockades = 5.0
-Solocraft.Deadmines = 5.0
-Solocraft.WailingCaverns = 5.0
-Solocraft.RazorfenKraulInstance = 5.0
-Solocraft.Blackfathom = 5.0
-Solocraft.Uldaman = 5.0
-Solocraft.GnomeragonInstance = 5.0
-Solocraft.SunkenTemple = 5.0
-Solocraft.RazorfenDowns = 5.0
-# Scarlet Monastery
-Solocraft.MonasteryInstances = 5.0
-# Zul'Farrak
-Solocraft.TanarisInstance = 5.0
-Solocraft.BlackRockSpire = 10.0
-Solocraft.BlackrockDepths = 5.0
-Solocraft.OnyxiaLairInstance = 40.0
-#Scholomance
-Solocraft.SchoolofNecromancy = 5.0
-Solocraft.Zul'gurub = 20.0
-Solocraft.Stratholme = 5.0
-Solocraft.Mauradon = 5.0
-# Ragefire Chasm
-Solocraft.OrgrimmarInstance = 5.0
-Solocraft.MoltenCore = 40.0
-Solocraft.DireMaul = 5.0
-Solocraft.BlackwingLair = 40.0
-# Ruins of Ahn'Qiraj
-Solocraft.AhnQiraj = 20.0
-Solocraft.AhnQirajTemple = 40.0
-
-
-################################################################################################
-#BC Instances - Difficulty
-################################################################################################
-
-# The Black Morass
-Solocraft.CavernsOfTime = 5.0
-Solocraft.CavernsOfTimeH = 5.0
-Solocraft.Karazahn = 10.0
-# The Battle for Mount Hyjal - Hyjal Summit
-Solocraft.HyjalPast = 25.0
-# The Shattered Halls
-Solocraft.HellfireMilitary = 5.0
-Solocraft.HellfireMilitaryH = 5.0
-# The Blood Furnace
-Solocraft.HellfireDemon = 5.0
-Solocraft.HellfireDemonH = 5.0
-Solocraft.HellfireRampart = 5.0
-Solocraft.HellfireRampartH = 5.0
-# Magtheridon's Lair
-Solocraft.HellfireRaid = 25.0
-# The Steamvault
-Solocraft.CoilfangPumping = 5.0
-Solocraft.CoilfangPumpingH = 5.0
-# The Underbog
-Solocraft.CoilfangMarsh = 5.0
-Solocraft.CoilfangMarshH = 5.0
-# The Slavepens
-Solocraft.CoilfangDraenei = 5.0
-Solocraft.CoilfangDraeneiH = 5.0
-# Serpentshrine Cavern
-Solocraft.CoilfangRaid = 25.0
-# The Eye
-Solocraft.TempestKeepRaid = 25.0
-# The Arcatraz
-Solocraft.TempestKeepArcane = 5.0
-Solocraft.TempestKeepArcaneH = 5.0
-# The Botanica	
-Solocraft.TempestKeepAtrium = 5.0
-Solocraft.TempestKeepAtriumH = 5.0
-# The Mechanar
-Solocraft.TempestKeepFactory = 5.0
-Solocraft.TempestKeepFactoryH = 5.0
-# Shadow Labyrinth		
-Solocraft.AuchindounShadow = 5.0	
-Solocraft.AuchindounShadowH = 5.0	
-# Sethekk Halls
-Solocraft.AuchindounDemon = 5.0 	
-Solocraft.AuchindounDemonH = 5.0
-# Mana-Tombs
-Solocraft.AuchindounEthereal = 5.0
-Solocraft.AuchindounEtherealH = 5.0
-# Auchenai Crypts
-Solocraft.AuchindounDraenei = 5.0 
-Solocraft.AuchindounDraeneiH = 5.0
-# Old Hillsbrad Foothills
-Solocraft.HillsbradPast = 5.0
-Solocraft.HillsbradPastH = 5.0
-Solocraft.BlackTemple = 25.0
-Solocraft.GruulsLair = 25.0
-Solocraft.ZulAman = 5.0
-Solocraft.ZulAmanH = 5.0
-Solocraft.SunwellPlateau = 25.0
-# Magister's Terrace
-Solocraft.Sunwell5ManFix = 5.0
-Solocraft.Sunwell5ManFixH = 5.0
-
-
-################################################################################################
-#WOTLK Instances - Difficulty
-################################################################################################
-
-# Naxxramas
-Solocraft.StratholmeRaid = 10.0
-Solocraft.StratholmeRaidH = 25.0
-# Utgarde Keep
-Solocraft.Valgarde70 = 5.0
-Solocraft.Valgarde70H = 5.0
-Solocraft.UtgardePinnacle = 5.0
-Solocraft.UtgardePinnacleH = 5.0
-# The Nexus
-Solocraft.Nexus70 = 5.0
-Solocraft.Nexus70H = 5.0
-# The Occulus
-Solocraft.Nexus80 = 5.0
-Solocraft.Nexus80H = 5.0
-# The Culling of Stratholme
-Solocraft.StratholmeCOT = 5.0
-Solocraft.StratholmeCOTH = 5.0
-# Halls of Stone
-Solocraft.Ulduar70 = 5.0
-Solocraft.Ulduar70H = 5.0
-# Drak'Tharon Keep
-Solocraft.DrakTheronKeep = 5.0
-Solocraft.DrakTheronKeepH = 5.0
-# Azjol-Nerub
-Solocraft.Azjol_Uppercity = 5.0
-Solocraft.Azjol_UppercityH = 5.0
-# Halls of Lighting
-Solocraft.Ulduar80 = 5.0
-Solocraft.Ulduar80H = 5.0
-# Ulduar
-Solocraft.UlduarRaid = 10.0
-Solocraft.UlduarRaidH = 25.0
-Solocraft.GunDrak = 5.0
-Solocraft.GunDrakH = 5.0
-# Violet Hold
-Solocraft.DalaranPrison = 5.0
-Solocraft.DalaranPrisonH = 5.0
-# The Obsidian Sanctum
-Solocraft.ChamberOfAspectsBlack = 10.0
-Solocraft.ChamberOfAspectsBlackH = 25.0
-# The Eye of Eternity
-Solocraft.NexusRaid = 10.0
-Solocraft.NexusRaidH = 25.0
-# Ahn'kahet: The Old Kingdom
-Solocraft.Azjol_LowerCity = 5.0
-Solocraft.Azjol_LowerCityH = 5.0
-Solocraft.IcecrownCitadel = 10.0
-Solocraft.IcecrownCitadelH = 25.0
-# The Forge of Souls
-Solocraft.IcecrownCitadel5Man = 5.0
-Solocraft.IcecrownCitadel5ManH = 5.0
-# Trial of the Crusader
-Solocraft.ArgentTournamentRaid = 10.0
-Solocraft.ArgentTournamentRaidH = 25.0
-# Grand Trial of the Crusader Heroic
-Solocraft.ArgentTournamentRaidH10 = 10.0
-Solocraft.ArgentTournamentRaidH25 = 25.0
-# Trial of the Champion
-Solocraft.ArgentTournamentDungeon = 5.0
-Solocraft.ArgentTournamentDungeonH = 5.0
-# Pit of Saron
-Solocraft.QuarryOfTears = 5.0
-Solocraft.QuarryOfTearsH = 5.0
-# Halls of Reflection
-Solocraft.HallsOfReflection = 5.0
-Solocraft.HallsOfReflectionH = 5.0
-# The Ruby Sanctum
-Solocraft.ChamberOfAspectsRed = 5.0
-Solocraft.ChamberOfAspectsRedH = 5.0
-
-
-################################################################################################
-#Player Level Thresholds 
-################################################################################################
-
-#Max player level difference over the Dungeon's Level for Solocraft to apply the 
-# difficulty offset buff.
-# Default: 	10
-# Disable: 80
+# Max player level above the dungeon's base level for scaling to apply.
+# Default: 10
 Solocraft.Max.Level.Diff = 10
 
+# Catch-all base level for instances not listed below.
+# Default: 110
+Solocraft.Dungeon.Level = 110
 
-################################################################################################
-#Dungeon Base Levels
-################################################################################################
+###############################################################################
+# Catch-all difficulty multipliers by content type
+###############################################################################
 
-#Catch All - Default 80
-Solocraft.Dungeon.Level = 80
+Solocraft.Dungeon = 5.0
+Solocraft.Heroic  = 10.0
+Solocraft.Raid20  = 20.0
+Solocraft.Raid25  = 25.0
+Solocraft.Raid40  = 40.0
 
+###############################################################################
+# Classic instances
+###############################################################################
 
-################################################################################################
-#Classic Instances - Base Level
-################################################################################################
+Solocraft.ShadowfangKeep  = 5.0
+Solocraft.Stockades        = 5.0
+Solocraft.Deadmines        = 5.0
+Solocraft.WailingCaverns   = 5.0
+Solocraft.RazorfenKraul    = 5.0
+Solocraft.Blackfathom      = 5.0
+Solocraft.Uldaman          = 5.0
+Solocraft.Gnomeregan        = 5.0
+Solocraft.SunkenTemple     = 5.0
+Solocraft.RazorfenDowns    = 5.0
+Solocraft.ScarletMonastery = 5.0
+Solocraft.ZulFarrak        = 5.0
+Solocraft.BlackrockSpire   = 10.0
+Solocraft.BlackrockDepths  = 5.0
+Solocraft.OnyxiaLair       = 40.0
+Solocraft.Scholomance      = 5.0
+Solocraft.ZulGurub         = 20.0
+Solocraft.Stratholme       = 5.0
+Solocraft.Maraudon         = 5.0
+Solocraft.RagefireChasm    = 5.0
+Solocraft.MoltenCore       = 40.0
+Solocraft.DireMaul         = 5.0
+Solocraft.BlackwingLair    = 40.0
+Solocraft.RuinsAhnQiraj    = 20.0
+Solocraft.AhnQirajTemple   = 40.0
 
-Solocraft.ShadowfangKeep.Level = 15
-Solocraft.Stockades.Level = 22
-Solocraft.Deadmines.Level = 18
-Solocraft.WailingCaverns.Level = 17
-Solocraft.RazorfenKraulInstance.Level = 30
-Solocraft.Blackfathom.Level = 20
-Solocraft.Uldaman.Level = 40
-Solocraft.GnomeragonInstance.Level = 24
-Solocraft.SunkenTemple.Level = 50
-Solocraft.RazorfenDowns.Level = 40
-# Scarlet Monastery
-Solocraft.MonasteryInstances.Level = 35
-# Zul'Farrak
-Solocraft.TanarisInstance.Level = 44
-Solocraft.BlackRockSpire.Level = 55
-Solocraft.BlackrockDepths.Level = 50
-Solocraft.OnyxiaLairInstance.Level = 60
-#Scholomance
-Solocraft.SchoolofNecromancy.Level = 55
-Solocraft.Zul'gurub.Level = 60
-Solocraft.Stratholme.Level = 55
-Solocraft.Mauradon.Level = 48
-# Ragefire Chasm
-Solocraft.OrgrimmarInstance.Level = 15
-Solocraft.MoltenCore.Level = 60
-Solocraft.DireMaul.Level = 48
-Solocraft.BlackwingLair.Level = 60
-# Ruins of Ahn'Qiraj
-Solocraft.AhnQiraj.Level = 60
-Solocraft.AhnQirajTemple.Level = 60
+###############################################################################
+# Burning Crusade instances
+###############################################################################
 
+Solocraft.BlackMorass         = 5.0
+Solocraft.BlackMorassH        = 5.0
+Solocraft.Karazhan            = 10.0
+Solocraft.HyjalSummit         = 25.0
+Solocraft.ShatteredHalls      = 5.0
+Solocraft.ShatteredHallsH     = 5.0
+Solocraft.BloodFurnace        = 5.0
+Solocraft.BloodFurnaceH       = 5.0
+Solocraft.HellfireRampart     = 5.0
+Solocraft.HellfireRampartH    = 5.0
+Solocraft.MagtheridonsLair    = 25.0
+Solocraft.Steamvault          = 5.0
+Solocraft.SteamvaultH         = 5.0
+Solocraft.Underbog            = 5.0
+Solocraft.UnderbogH           = 5.0
+Solocraft.Slavepens           = 5.0
+Solocraft.SlavepensH          = 5.0
+Solocraft.SerpentshrineCavern = 25.0
+Solocraft.TheEye              = 25.0
+Solocraft.Arcatraz            = 5.0
+Solocraft.ArcatrazH           = 5.0
+Solocraft.Botanica            = 5.0
+Solocraft.BotanicaH           = 5.0
+Solocraft.Mechanar            = 5.0
+Solocraft.MechanarH           = 5.0
+Solocraft.ShadowLabyrinth     = 5.0
+Solocraft.ShadowLabyrinthH    = 5.0
+Solocraft.SetthekkHalls       = 5.0
+Solocraft.SetthekkHallsH      = 5.0
+Solocraft.ManaTombs           = 5.0
+Solocraft.ManaTombsH          = 5.0
+Solocraft.AuchenaiCrypts      = 5.0
+Solocraft.AuchenaiCryptsH     = 5.0
+Solocraft.OldHillsbrad        = 5.0
+Solocraft.OldHillsbradH       = 5.0
+Solocraft.BlackTemple         = 25.0
+Solocraft.GruulsLair          = 25.0
+Solocraft.ZulAman             = 5.0
+Solocraft.ZulAmanH            = 5.0
+Solocraft.SunwellPlateau      = 25.0
+Solocraft.MagistersTerrace    = 5.0
+Solocraft.MagistersTerraceH   = 5.0
 
-################################################################################################
-#BC Instances - Base Level
-################################################################################################
+###############################################################################
+# Wrath of the Lich King instances
+###############################################################################
 
-# The Black Morass
-Solocraft.CavernsOfTime.Level = 68
-Solocraft.Karazahn.Level = 68
-# The Battle for Mount Hyjal - Hyjal Summit
-Solocraft.HyjalPast.Level = 70
-# The Shattered Halls
-Solocraft.HellfireMilitary.Level = 68
-# The Blood Furnace
-Solocraft.HellfireDemon.Level = 68
-Solocraft.HellfireRampart.Level = 68
-# Magtheridon's Lair
-Solocraft.HellfireRaid.Level = 68
-# The Steamvault
-Solocraft.CoilfangPumping.Level = 68
-# The Underbog
-Solocraft.CoilfangMarsh.Level = 68
-# The Slavepens
-Solocraft.CoilfangDraenei.Level = 68
-# Serpentshrine Cavern
-Solocraft.CoilfangRaid.Level = 70
-# The Eye
-Solocraft.TempestKeepRaid.Level = 70
-# The Arcatraz
-Solocraft.TempestKeepArcane.Level = 68
-# The Botanica	
-Solocraft.TempestKeepAtrium.Level = 68
-# The Mechanar
-Solocraft.TempestKeepFactory.Level = 68
-# Shadow Labyrinth		
-Solocraft.AuchindounShadow.Level = 68
-# Sethekk Halls
-Solocraft.AuchindounDemon.Level = 68
-# Mana-Tombs
-Solocraft.AuchindounEthereal.Level = 68
-# Auchenai Crypts
-Solocraft.AuchindounDraenei.Level = 68
-# Old Hillsbrad Foothills
-Solocraft.HillsbradPast.Level = 68
-Solocraft.BlackTemple.Level = 70
-Solocraft.GruulsLair.Level = 70
-Solocraft.ZulAman.Level = 68
-Solocraft.SunwellPlateau.Level = 70
-# Magister's Terrace
-Solocraft.Sunwell5ManFix.Level = 68
+Solocraft.Naxxramas           = 10.0
+Solocraft.NaxxramasH          = 25.0
+Solocraft.UtgardeKeep         = 5.0
+Solocraft.UtgardeKeepH        = 5.0
+Solocraft.UtgardePinnacle     = 5.0
+Solocraft.UtgardePinnacleH    = 5.0
+Solocraft.TheNexus            = 5.0
+Solocraft.TheNexusH           = 5.0
+Solocraft.Oculus              = 5.0
+Solocraft.OculusH             = 5.0
+Solocraft.CullingStratholme   = 5.0
+Solocraft.CullingStratholmeH  = 5.0
+Solocraft.HallsOfStone        = 5.0
+Solocraft.HallsOfStoneH       = 5.0
+Solocraft.DrakTharonKeep      = 5.0
+Solocraft.DrakTharonKeepH     = 5.0
+Solocraft.AzjolNerub          = 5.0
+Solocraft.AzjolNerubH         = 5.0
+Solocraft.HallsOfLightning    = 5.0
+Solocraft.HallsOfLightningH   = 5.0
+Solocraft.Ulduar              = 10.0
+Solocraft.UlduarH             = 25.0
+Solocraft.Gundrak             = 5.0
+Solocraft.GundrakH            = 5.0
+Solocraft.VioletHold          = 5.0
+Solocraft.VioletHoldH         = 5.0
+Solocraft.ObsidianSanctum     = 10.0
+Solocraft.ObsidianSanctumH    = 25.0
+Solocraft.EyeOfEternity       = 10.0
+Solocraft.EyeOfEternityH      = 25.0
+Solocraft.AhnKahet            = 5.0
+Solocraft.AhnKahetH           = 5.0
+Solocraft.IcecrownCitadel     = 10.0
+Solocraft.IcecrownCitadelH    = 25.0
+Solocraft.ForgeOfSouls        = 5.0
+Solocraft.ForgeOfSoulsH       = 5.0
+Solocraft.TrialCrusader       = 10.0
+Solocraft.TrialCrusaderH      = 25.0
+Solocraft.TrialChampion       = 5.0
+Solocraft.TrialChampionH      = 5.0
+Solocraft.PitOfSaron          = 5.0
+Solocraft.PitOfSaronH         = 5.0
+Solocraft.HallsOfReflection   = 5.0
+Solocraft.HallsOfReflectionH  = 5.0
+Solocraft.RubySanctum         = 10.0
+Solocraft.RubySanctumH        = 25.0
 
+###############################################################################
+# Legion instances (7.0–7.3)
+###############################################################################
 
-################################################################################################
-#WOTLK Instances - Base Level
-################################################################################################
+# 5-man dungeons
+Solocraft.ReturnKarazhan        = 5.0
+Solocraft.VaultWardens          = 5.0
+Solocraft.AssaultVioletHold     = 5.0
+Solocraft.HallsOfValor          = 5.0
+Solocraft.NeltharionsLair       = 5.0
+Solocraft.EyeOfAzshara          = 5.0
+Solocraft.DarkheartThicket      = 5.0
+Solocraft.BlackRookHold         = 5.0
+Solocraft.MawOfSouls            = 5.0
+Solocraft.TheArcway             = 5.0
+Solocraft.CathedralEternalNight = 5.0
+Solocraft.CourtOfStars          = 5.0
+Solocraft.SeatOfTriumvirate     = 5.0
 
-# Naxxramas
-Solocraft.StratholmeRaid.Level = 78
-# Utgarde Keep
-Solocraft.Valgarde70.Level = 78
-Solocraft.UtgardePinnacle.Level = 78
-# The Nexus
-Solocraft.Nexus70.Level = 78
-# The Occulus
-Solocraft.Nexus80.Level = 78
-# The Culling of Stratholme
-Solocraft.StratholmeCOT.Level = 78
-# Halls of Stone
-Solocraft.Ulduar70.Level = 78
-# Drak'Tharon Keep
-Solocraft.DrakTheronKeep.Level = 78
-# Azjol-Nerub
-Solocraft.Azjol_Uppercity.Level = 78
-# Halls of Lighting
-Solocraft.Ulduar80.Level = 78
-# Ulduar
-Solocraft.UlduarRaid.Level = 80
-Solocraft.GunDrak.Level = 78
-# Violet Hold
-Solocraft.DalaranPrison.Level = 78
-# The Obsidian Sanctum
-Solocraft.ChamberOfAspectsBlack.Level = 80
-# The Eye of Eternity
-Solocraft.NexusRaid.Level = 80
-# Ahn'kahet: The Old Kingdom
-Solocraft.Azjol_LowerCity.Level = 78
-#Icecrown Citadel
-Solocraft.IcecrownCitadel.Level = 80
-# The Forge of Souls
-Solocraft.IcecrownCitadel5Man.Level = 78
-# Trial of the Champion
-Solocraft.ArgentTournamentDungeon.Level = 80
-# Trial of the Crusader
-Solocraft.ArgentTournamentRaid.Level = 80
-# Pit of Saron
-Solocraft.QuarryOfTears.Level = 78
-# Halls of Reflection
-Solocraft.HallsOfReflection.Level = 78
-# The Ruby Sanctum
-Solocraft.ChamberOfAspectsRed.Level = 80
+# Raids
+Solocraft.EmeraldNightmare = 20.0
+Solocraft.TrialOfValor     = 20.0
+Solocraft.Nighthold        = 20.0
+Solocraft.TombOfSargeras   = 20.0
+Solocraft.Antorus          = 20.0
 
-###################################################################################################
-#  Misc
-###################################################################################################
+###############################################################################
+# Base levels
+###############################################################################
 
-# Map excluded
-# This settings excludes some maps from the Solocraft instance scaling
+# Classic
+Solocraft.ShadowfangKeep.Level  = 15
+Solocraft.Stockades.Level        = 22
+Solocraft.Deadmines.Level        = 18
+Solocraft.WailingCaverns.Level   = 17
+Solocraft.RazorfenKraul.Level    = 30
+Solocraft.Blackfathom.Level      = 20
+Solocraft.Uldaman.Level          = 40
+Solocraft.Gnomeregan.Level       = 24
+Solocraft.SunkenTemple.Level     = 50
+Solocraft.RazorfenDowns.Level    = 40
+Solocraft.ScarletMonastery.Level = 35
+Solocraft.ZulFarrak.Level        = 44
+Solocraft.BlackrockSpire.Level   = 55
+Solocraft.BlackrockDepths.Level  = 50
+Solocraft.OnyxiaLair.Level       = 60
+Solocraft.Scholomance.Level      = 55
+Solocraft.ZulGurub.Level         = 60
+Solocraft.Stratholme.Level       = 55
+Solocraft.Maraudon.Level         = 48
+Solocraft.RagefireChasm.Level    = 15
+Solocraft.MoltenCore.Level       = 60
+Solocraft.DireMaul.Level         = 48
+Solocraft.BlackwingLair.Level    = 60
+Solocraft.RuinsAhnQiraj.Level    = 60
+Solocraft.AhnQirajTemple.Level   = 60
 
-# Example: 
-#   Solocraft.Instance.Excluded = "30,489,529,559,562,566,572,607,617,618,628"
-#   This example excludes scaling in PvP BG & Arena maps
+# BC
+Solocraft.BlackMorass.Level         = 68
+Solocraft.Karazhan.Level            = 68
+Solocraft.HyjalSummit.Level         = 70
+Solocraft.ShatteredHalls.Level      = 68
+Solocraft.BloodFurnace.Level        = 68
+Solocraft.HellfireRampart.Level     = 68
+Solocraft.MagtheridonsLair.Level    = 68
+Solocraft.Steamvault.Level          = 68
+Solocraft.Underbog.Level            = 68
+Solocraft.Slavepens.Level           = 68
+Solocraft.SerpentshrineCavern.Level = 70
+Solocraft.TheEye.Level              = 70
+Solocraft.Arcatraz.Level            = 68
+Solocraft.Botanica.Level            = 68
+Solocraft.Mechanar.Level            = 68
+Solocraft.ShadowLabyrinth.Level     = 68
+Solocraft.SetthekkHalls.Level       = 68
+Solocraft.ManaTombs.Level           = 68
+Solocraft.AuchenaiCrypts.Level      = 68
+Solocraft.OldHillsbrad.Level        = 68
+Solocraft.BlackTemple.Level         = 70
+Solocraft.GruulsLair.Level          = 70
+Solocraft.ZulAman.Level             = 68
+Solocraft.SunwellPlateau.Level      = 70
+Solocraft.MagistersTerrace.Level    = 68
+
+# WotLK
+Solocraft.Naxxramas.Level          = 78
+Solocraft.UtgardeKeep.Level        = 78
+Solocraft.UtgardePinnacle.Level    = 78
+Solocraft.TheNexus.Level           = 78
+Solocraft.Oculus.Level             = 78
+Solocraft.CullingStratholme.Level  = 78
+Solocraft.HallsOfStone.Level       = 78
+Solocraft.DrakTharonKeep.Level     = 78
+Solocraft.AzjolNerub.Level         = 78
+Solocraft.HallsOfLightning.Level   = 78
+Solocraft.Ulduar.Level             = 80
+Solocraft.Gundrak.Level            = 78
+Solocraft.VioletHold.Level         = 78
+Solocraft.ObsidianSanctum.Level    = 80
+Solocraft.EyeOfEternity.Level      = 80
+Solocraft.AhnKahet.Level           = 78
+Solocraft.IcecrownCitadel.Level    = 80
+Solocraft.ForgeOfSouls.Level       = 78
+Solocraft.TrialCrusader.Level      = 80
+Solocraft.TrialChampion.Level      = 80
+Solocraft.PitOfSaron.Level         = 78
+Solocraft.HallsOfReflection.Level  = 78
+Solocraft.RubySanctum.Level        = 80
+
+# Legion
+Solocraft.ReturnKarazhan.Level        = 110
+Solocraft.VaultWardens.Level          = 110
+Solocraft.AssaultVioletHold.Level     = 110
+Solocraft.HallsOfValor.Level          = 110
+Solocraft.NeltharionsLair.Level       = 110
+Solocraft.EyeOfAzshara.Level          = 110
+Solocraft.DarkheartThicket.Level      = 110
+Solocraft.BlackRookHold.Level         = 110
+Solocraft.MawOfSouls.Level            = 110
+Solocraft.TheArcway.Level             = 110
+Solocraft.CathedralEternalNight.Level = 110
+Solocraft.CourtOfStars.Level          = 110
+Solocraft.SeatOfTriumvirate.Level     = 110
+Solocraft.EmeraldNightmare.Level      = 110
+Solocraft.TrialOfValor.Level          = 110
+Solocraft.Nighthold.Level             = 110
+Solocraft.TombOfSargeras.Level        = 110
+Solocraft.Antorus.Level               = 110
+
+###############################################################################
+# Misc
+###############################################################################
+
+# Comma-separated list of map IDs excluded from scaling.
+# Example: "489,529,559,562,566,572,607,617,618,628" (PvP/Arena maps)
 Solocraft.Instance.Excluded = ""
