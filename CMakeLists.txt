@@ -6,4 +6,4 @@
 
 include(AddModule)
 
-add_argus_module(NAME "Solocraft")
+add_argus_module(NAME "SoloCraft")
